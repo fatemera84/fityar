@@ -1,0 +1,65 @@
+/* Reset basics */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: #f5f5f5;
+  color: #333;
+}
+
+/* container */
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* header */
+
+.site-header {
+  background: #222;
+  color: white;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+}
+
+.logo {
+  font-size: 22px;
+}
+
+/* menu */
+
+.nav-menu {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-menu a {
+  color: white;
+  text-decoration: none;
+}
+
+/* main */
+
+main {
+  padding: 40px 0;
+}
+
+/* footer */
+
+.site-footer {
+  background: #222;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+
+<head>
+  {% load static %}
+  <meta charset="UTF-8">
+  <title>{% block title %}{% endblock %}</title>
+
+  <link rel="stylesheet" href="{% static 'styles/normalize.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+  {% block content %}{% endblock %}
+</body>
+</html>

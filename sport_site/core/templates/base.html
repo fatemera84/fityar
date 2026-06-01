@@ -1,0 +1,65 @@
+{% load static %}
+<!doctype html>
+<html lang="fa" dir=" rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{% block title %}سامانه ورزشی{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'styles/normalize.css' %}" />
+    <link rel="stylesheet" href="{% static 'styles/base.css' %}" />
+    {% block extra_css %}{% endblock %}
+
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="container nav">
+        <h1 class="logo">MySite</h1>
+
+       <ul class="nav-menu">
+
+    <li>
+        <a href="{% url 'home' %}">خانه</a>
+    </li>
+
+    {% if user.is_authenticated %}
+
+        <li>
+            <a href="{% url 'dashboard' %}">
+                حساب من
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'logout' %}">
+                خروج
+            </a>
+        </li>
+
+    {% else %}
+
+        <li>
+            <a href="{% url 'register' %}">
+                ثبت نام
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'login' %}">
+                ورود
+            </a>
+        </li>
+
+    {% endif %}
+
+</ul>
+      </div>
+    </header>
+
+    <main class="container">{% block content %} {% endblock %}</main>
+
+    <footer class="site-footer">
+      <p>© 2026 MySite</p>
+    </footer>
+  </body>
+</html>
