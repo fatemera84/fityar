@@ -1,0 +1,76 @@
+{% load static %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'styles/register.css' %}">
+{% endblock %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>
+        ثبت نام
+    </title>
+
+    <link rel="stylesheet" href="{% static 'styles/register.css' %}">
+
+</head>
+
+<body>
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <h2>
+            ثبت نام
+        </h2>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            {% for field in form %}
+
+                <div class="form-group">
+
+                    <label>
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.errors %}
+
+                        {% for error in field.errors %}
+
+                            <div class="error-message">
+
+                                {{ error }}
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit">
+
+                ثبت نام
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,175 @@
+{% extends "dashboard_base.html" %}
+{% load static %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'styles/athlete_detail.css' %}">
+{% endblock %}
+{% block content %}
+
+<div class="athlete-container">
+
+    <h2 class="page-title">
+        {{ athlete.user.username }}
+    </h2>
+
+    
+
+    <div class="info-card">
+
+    <h3>اطلاعات ورزشکار</h3>
+
+    <p>
+        <strong>نام کاربری:</strong>
+        {{ athlete.user.username }}
+    </p>
+
+    <p>
+        <strong>سن:</strong>
+        {{ athlete.age }}
+    </p>
+
+    <p>
+        <strong>قد:</strong>
+        {{ athlete.height }} سانتی‌متر
+    </p>
+
+    <p>
+        <strong>وزن:</strong>
+        {{ athlete.weight }} کیلوگرم
+    </p>
+
+    <p>
+        <strong>هدف ورزشی:</strong>
+        {{ athlete.goal }}
+    </p>
+
+    <p>
+        <strong>تاریخ عضویت:</strong>
+        {{ athlete.user.date_joined }}
+    </p>
+
+</div>
+
+    <div class="section-card">
+
+        <h3>
+            برنامه‌های تمرینی
+        </h3>
+
+        {% for program in training_programs %}
+
+            <div class="item-card">
+
+                <h4>{{ program.title }}</h4>
+
+                <p>{{ program.description|linebreaksbr }}</p>
+
+                <p>
+                    مدت برنامه:
+                    {{ program.duration_days }}
+                    روز
+                </p>
+
+                <a href="{% url 'edit_training_program' program.id %}" class="edit-btn">
+                     ویرایش
+                </a>
+
+                <a href="{% url 'delete_training_program' program.id %}" class="delete-btn">
+                     حذف
+                </a>
+
+            </div>
+
+        {% empty %}
+
+            <p>
+                برنامه تمرینی ثبت نشده است.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="section-card">
+
+        <h3>
+            برنامه‌های غذایی
+        </h3>
+
+        {% for plan in diet_plans %}
+
+            <div class="item-card">
+
+                <h4>{{ plan.title }}</h4>
+
+                <p>{{ program.description|linebreaksbr }}</p>
+
+                <a href="{% url 'edit_diet_plan' plan.id %}" class="edit-btn">
+                     ویرایش
+                 </a>
+
+                <a href="{% url 'delete_diet_plan' plan.id %}" class="delete-btn">
+                     حذف
+                </a>
+
+
+            </div>
+
+        {% empty %}
+
+            <p>
+                برنامه غذایی ثبت نشده است.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="section-card">
+
+        <h3>
+            گزارش‌های پیشرفت
+        </h3>
+
+        {% for report in progress_reports %}
+
+            <div class="progress-card">
+
+                <p>
+                    <strong>وزن:</strong>
+                    {{ report.weight }}
+                    کیلوگرم
+                </p>
+
+                <p>
+                    <strong>توضیحات:</strong>
+                    {{ report.notes }}
+                </p>
+
+                <p class="date">
+                    {{ report.created_at }}
+                </p>
+
+                {% if report.photo %}
+
+                    <img
+                        src="{{ report.photo.url }}"
+                        alt="progress"
+                    >
+
+                {% endif %}
+
+            </div>
+
+        {% empty %}
+
+            <p>
+                هنوز گزارشی ثبت نشده است.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

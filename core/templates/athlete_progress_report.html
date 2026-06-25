@@ -1,0 +1,102 @@
+{% extends "dashboard_base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'styles/athlete_progress.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="progress-container">
+
+    <h2 class="page-title">
+        گزارش پیشرفت من
+    </h2>
+
+    <div class="form-card">
+
+        <form method="post" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <div class="form-group">
+
+                <label>
+                     وزن فعلی
+                </label>
+
+                {{ form.weight }}
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                     تصویر پیشرفت
+                </label>
+
+                {{ form.photo }}
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                     توضیحات
+                </label>
+
+                {{ form.notes }}
+
+            </div>
+            
+            <button type="submit" class="submit-btn">
+                ثبت پیشرفت
+            </button>
+
+        </form>
+
+    </div>
+
+    <h3>
+        سوابق پیشرفت
+    </h3>
+
+    {% for report in reports %}
+
+        <div class="report-card">
+
+            <p class="weight">
+                وزن:
+                {{ report.weight }}
+                کیلوگرم
+            </p>
+
+            <p>
+                {{ report.notes }}
+            </p>
+
+            <p class="report-date">
+                {{ report.created_at }}
+            </p>
+
+            {% if report.photo %}
+
+                <img src="{{ report.photo.url }}">
+
+            {% endif %}
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty-box">
+
+            هنوز گزارشی ثبت نکرده‌اید.
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends "dashboard_base.html" %}
+{% load static %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'styles/my_coach.css' %}">
+{% endblock %}
+{% block content %}
+
+<div class="coach-container">
+
+    <h2 class="page-title">
+        مربی من
+    </h2>
+
+    {% if reservation %}
+
+    <div class="coach-card">
+
+        <div class="coach-name">
+            {{ reservation.coach.user.username }}
+        </div>
+
+        <div class="coach-info">
+
+            <p>
+                <strong>تخصص:</strong>
+                {{ reservation.coach.specialization }}
+            </p>
+
+            <p>
+                <strong>سابقه:</strong>
+                {{ reservation.coach.experience_years }}
+                سال
+            </p>
+
+        </div>
+
+        <div class="coach-actions">
+
+            <a href="{% url 'my_training_programs' %}"
+               class="action-btn">
+               برنامه تمرینی من
+            </a>
+
+            <a href="{% url 'my_diet_plans' %}"
+               class="action-btn">
+               برنامه غذایی من
+            </a>
+
+            <a href="{% url 'chat' reservation.coach.user.id %}"
+                class="action-btn">
+                 چت با مربی
+            </a>
+
+           <a href="{% url 'my_progress_reports' %}"
+                class="action-btn">
+                 ثبت پیشرفت
+            </a>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-box">
+
+        هنوز مربی انتخاب نکرده‌اید.
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

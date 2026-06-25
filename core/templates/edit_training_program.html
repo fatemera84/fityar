@@ -1,0 +1,44 @@
+{% extends "dashboard_base.html" %}
+{% load static %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'styles/t_d_forms.css' %}">
+{% endblock %}
+{% block content %}
+
+<div class="form-container">
+
+    <div class="form-card">
+
+        <h2 class="form-title">
+             ویرایش برنامه تمرینی
+        </h2>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>عنوان برنامه</label>
+                {{ form.title }}
+            </div>
+
+            <div class="form-group">
+                <label>توضیحات برنامه</label>
+                {{ form.description }}
+            </div>
+
+            <div class="form-group">
+                <label>مدت برنامه (روز)</label>
+                {{ form.duration_days }}
+            </div>
+
+            <button type="submit" class="submit-btn">
+                ذخیره برنامه
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "dashboard_base.html" %}
+{% load static %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'styles/chat.css' %}">
+{% endblock %}
+{% block content %}
+
+
+<div class="chat-container">
+
+    <div class="chat-header">
+        چت با {{ other_user.username }}
+    </div>
+
+    <div class="chat-box">
+
+        {% for message in messages %}
+
+            <div class="message {% if message.sender == request.user %}sent{% else %}received{% endif %}">
+
+                <div class="message-content">
+
+                    <div class="sender-name">
+                        {{ message.sender.username }}
+                    </div>
+
+                    <div class="message-text">
+                        {{ message.text|linebreaksbr }}
+                    </div>
+
+                    <div class="message-time">
+                        {{ message.created_at|date:"Y/m/d - H:i" }}
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty-chat">
+                هنوز پیامی رد و بدل نشده است.
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    <form method="post" class="chat-form">
+
+        {% csrf_token %}
+
+        <textarea
+            name="text"
+            rows="2"
+            placeholder="پیام خود را بنویسید..."
+        ></textarea>
+
+        <button type="submit">
+            ارسال
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+window.onload = function () {
+    const chatBox = document.querySelector(".chat-box");
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+</script>
+
+{% endblock %}

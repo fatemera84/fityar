@@ -1,0 +1,38 @@
+{% extends "dashboard_base.html" %}
+{% load static %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'styles/notifications.css' %}">
+{% endblock %}
+{% block content %}
+
+<div class="notification-container">
+
+    <h2>
+        اعلان‌های من
+    </h2>
+
+    {% for notification in notifications %}
+
+        <div class="notification-card">
+
+            <p>
+                {{ notification.message }}
+            </p>
+
+            <small>
+                {{ notification.created_at|date:"Y/m/d H:i" }}
+            </small>
+
+        </div>
+
+    {% empty %}
+
+        <p>
+            اعلانی وجود ندارد.
+        </p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

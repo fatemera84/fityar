@@ -1,0 +1,71 @@
+.form-container{
+    max-width:900px;
+    margin:30px auto;
+}
+
+.form-card{
+    background:#fff;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.form-title{
+    text-align:center;
+    color:#00bcd4;
+    margin-bottom:25px;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+    color:#333;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select{
+    width:100%;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    box-sizing:border-box;
+    font-size:15px;
+}
+
+.form-group textarea{
+    min-height:150px;
+    resize:vertical;
+}
+
+.submit-btn{
+    background:#00bcd4;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.submit-btn:hover{
+    background:#0097a7;
+}
+
+.cancel-btn{
+    background:#f44336;
+    color:white;
+    text-decoration:none;
+    padding:12px 25px;
+    border-radius:10px;
+    margin-right:10px;
+}
+
+.cancel-btn:hover{
+    background:#d32f2f;
+}

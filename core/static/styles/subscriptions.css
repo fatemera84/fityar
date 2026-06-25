@@ -1,0 +1,50 @@
+body {
+    background: #f0f6ff;
+    font-family: sans-serif;
+}
+
+.plans-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    padding-top: 80px;
+}
+
+.plan-card {
+    width: 260px;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+
+    text-align: center;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+
+    transition: 0.3s;
+}
+
+.plan-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 30px rgba(37,99,235,0.2);
+}
+
+.price {
+    margin: 15px 0;
+    font-size: 20px;
+    color: #1e40af;
+    font-weight: bold;
+}
+
+.btn {
+    display: block;
+    padding: 10px;
+    background: #2563eb;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    background: #1d4ed8;
+}

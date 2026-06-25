@@ -1,0 +1,107 @@
+.progress-container{
+    max-width:900px;
+    margin:30px auto;
+}
+
+.page-title{
+    text-align:center;
+    margin-bottom:30px;
+    color:#333;
+}
+
+.form-card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+    margin-bottom:30px;
+}
+
+.form-card form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.form-card p{
+    margin:0;
+}
+
+.form-card label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+    color:#444;
+}
+
+.form-card input,
+.form-card textarea,
+.form-card select{
+    width:100%;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    font-size:14px;
+    box-sizing:border-box;
+}
+
+.form-card textarea{
+    min-height:120px;
+    resize:vertical;
+}
+
+.submit-btn{
+    background:#00bcd4;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.submit-btn:hover{
+    background:#0097a7;
+}
+
+.section-title{
+    margin-bottom:20px;
+    color:#333;
+}
+
+.report-card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.report-card img{
+    width:250px;
+    max-width:100%;
+    border-radius:12px;
+    margin-top:15px;
+}
+
+.weight{
+    color:#00bcd4;
+    font-weight:bold;
+    font-size:18px;
+    margin-bottom:10px;
+}
+
+.report-date{
+    color:#888;
+    font-size:13px;
+    margin-top:15px;
+}
+
+.empty-box{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+    color:#777;
+}

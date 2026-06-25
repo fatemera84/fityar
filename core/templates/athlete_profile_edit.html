@@ -1,0 +1,157 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>ویرایش پروفایل </title>
+
+    <style>
+        body {
+            background: #f5f5f5;
+            margin: 0;
+            padding: 0;
+            direction: rtl;
+            text-align: right;
+            font-family: Tahoma, sans-serif;
+        }
+
+        
+        .minimal-header {
+            background: #ffffff;
+            padding: 12px 18px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .header-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            font-size: 15px;
+            padding: 8px 14px;
+            border-radius: 6px;
+            background: #00bcd4;
+            color: #fff;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #0097a7;
+        }
+
+        /* ---------------- باکس فرم ---------------- */
+        .page-wrapper {
+            max-width: 650px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+            font-size: 26px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: block;
+            color: #444;
+            font-size: 15px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        .form-input:focus {
+            border-color: #00bcd4;
+            box-shadow: 0 0 8px rgba(0,188,212,0.3);
+            outline: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: #00bcd4;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #0097a7;
+        }
+
+        /* حذف فلش‌های input number */
+        input::-webkit-inner-spin-button,
+        input::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- هدر مینیمال -->
+    <div class="minimal-header">
+        <div class="header-title">ویرایش پروفایل</div>
+        <a href="{% url 'home' %}" class="back-btn">بازگشت</a>
+    </div>
+
+    <!-- باکس فرم -->
+    <div class="page-wrapper">
+        <h2>اطلاعات ورزشکار</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="form-group">
+                    <label>{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <p style="color:red; font-size:12px;">{{ field.errors.as_text }}</p>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="submit-btn">ذخیره اطلاعات</button>
+        </form>
+    </div>
+
+</body>
+
+</html>

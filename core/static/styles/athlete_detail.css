@@ -1,0 +1,83 @@
+.athlete-container{
+    max-width:1000px;
+    margin:30px auto;
+}
+
+.page-title{
+    text-align:center;
+    margin-bottom:25px;
+    color:#00bcd4;
+}
+
+.info-card,
+.section-card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    margin-bottom:25px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.info-card h3,
+.section-card h3{
+    margin-top:0;
+    color:#333;
+}
+
+.item-card{
+    background:#f8f9fa;
+    padding:15px;
+    border-radius:10px;
+    margin-top:15px;
+}
+
+.item-card h4{
+    margin-top:0;
+    color:#00bcd4;
+}
+
+.progress-card{
+    background:#f8f9fa;
+    padding:15px;
+    border-radius:10px;
+    margin-top:15px;
+}
+
+.progress-card img{
+    width:250px;
+    max-width:100%;
+    border-radius:10px;
+    margin-top:10px;
+}
+
+.date{
+    color:#888;
+    font-size:14px;
+}
+
+.edit-btn,
+.delete-btn{
+    display:inline-block;
+    padding:8px 14px;
+    border-radius:8px;
+    text-decoration:none;
+    color:white;
+    margin-top:10px;
+    margin-left:5px;
+}
+
+.edit-btn{
+    background:#2196f3;
+}
+
+.edit-btn:hover{
+    background:#1976d2;
+}
+
+.delete-btn{
+    background:#f44336;
+}
+
+.delete-btn:hover{
+    background:#d32f2f;
+}

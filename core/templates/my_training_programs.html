@@ -1,0 +1,46 @@
+{% extends "dashboard_base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'styles/programs.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="programs-container">
+
+    <h2 class="page-title">
+        برنامه‌های تمرینی من
+    </h2>
+
+    {% for program in programs %}
+
+        <div class="program-card">
+
+            <h3 class="program-title">
+                {{ program.title }}
+            </h3>
+
+            <p class="program-info">
+                مدت برنامه:
+                {{ program.duration_days }}
+                روز
+            </p>
+
+            <div class="program-description">
+                {{ program.description|linebreaksbr }}
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty-card">
+            هنوز برنامه تمرینی برای شما ثبت نشده است.
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "dashboard_base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'styles/programs.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="programs-container">
+
+    <h2 class="page-title">
+        برنامه‌های غذایی من
+    </h2>
+
+    {% for plan in diet_plans %}
+
+        <div class="program-card">
+
+            <h3 class="program-title">
+                {{ plan.title }}
+            </h3>
+
+            <div class="program-description">
+                {{ plan.description|linebreaksbr }}
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty-card">
+            هنوز برنامه غذایی برای شما ثبت نشده است.
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

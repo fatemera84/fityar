@@ -1,0 +1,75 @@
+{% extends "dashboard_base.html" %}
+{% load static %}
+
+{% block extra_css %}
+
+<link rel="stylesheet" href="{% static 'styles/my_athletes.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="athlete-container">
+
+
+<h2 class="page-title">
+    شاگردان من
+</h2>
+
+<div class="athlete-grid">
+
+    {% for athlete in athletes %}
+
+    <div class="athlete-card">
+
+        <div class="athlete-name">
+            {{ athlete.user.username }}
+        </div>
+
+        <div class="athlete-info">
+
+            <p>
+                <strong>تاریخ عضویت:</strong>
+                {{ athlete.user.date_joined|date:"Y/m/d" }}
+            </p>
+
+        </div>
+
+        <div class="athlete-actions">
+
+            <a href="{% url 'create_training_program' athlete.id %}"
+               class="action-btn">
+                برنامه تمرینی
+            </a>
+
+            <a href="{% url 'create_diet_plan' athlete.id %}"
+               class="action-btn">
+                برنامه غذایی
+            </a>
+
+            <a href="{% url 'chat' athlete.user.id %}"
+               class="action-btn">
+                چت
+            </a>
+
+            <a href="{% url 'athlete_detail' athlete.id %}"
+               class="action-btn">
+              پروفایل
+            </a>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <p class="empty-message">
+        هنوز ورزشکاری ندارید.
+    </p>
+
+    {% endfor %}
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,50 @@
+.athlete-container{
+    max-width:800px;
+    margin:30px auto;
+}
+
+.athlete-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:20px;
+}
+
+.athlete-card{
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.athlete-name{
+    font-size:20px;
+    font-weight:bold;
+    color:#00bcd4;
+    margin-bottom:15px;
+}
+
+.athlete-info p{
+    margin:8px 0;
+    color:#555;
+}
+
+.athlete-actions{
+    margin-top:20px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+.action-btn{
+    text-decoration:none;
+    text-align:center;
+    padding:10px;
+    background:#00bcd4;
+    color:white;
+    border-radius:8px;
+    transition:.3s;
+}
+
+.action-btn:hover{
+    background:#0097a7;
+}

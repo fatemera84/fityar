@@ -1,0 +1,60 @@
+.coach-container{
+    max-width:800px;
+    margin:30px auto;
+}
+
+.page-title{
+    text-align:center;
+    margin-bottom:25px;
+    color:#333;
+}
+
+.coach-card{
+    background:#fff;
+    border-radius:15px;
+    padding:25px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+
+.coach-name{
+    font-size:24px;
+    font-weight:bold;
+    color:#00bcd4;
+    margin-bottom:15px;
+}
+
+.coach-info p{
+    margin:10px 0;
+    color:#555;
+}
+
+.coach-actions{
+    margin-top:25px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.action-btn{
+    flex:1;
+    min-width:180px;
+    text-align:center;
+    text-decoration:none;
+    padding:12px;
+    background:#00bcd4;
+    color:white;
+    border-radius:10px;
+    transition:.3s;
+}
+
+.action-btn:hover{
+    background:#0097a7;
+}
+
+.empty-box{
+    background:white;
+    padding:30px;
+    text-align:center;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
