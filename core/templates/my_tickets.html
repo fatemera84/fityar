@@ -1,0 +1,120 @@
+{% extends "dashboard_base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'styles/tickets.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="ticket-container">
+
+    <div class="ticket-form">
+
+        <h2>
+            ثبت تیکت جدید
+        </h2>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <div class="form-group">
+
+                <label>
+                    عنوان
+                </label>
+
+                {{ form.title }}
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    پیام
+                </label>
+
+                {{ form.message }}
+
+            </div>
+
+            <button type="submit">
+
+                ارسال تیکت
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="ticket-list">
+
+        <h2>
+            تیکت‌های من
+        </h2>
+
+        {% for ticket in tickets %}
+
+            <div class="ticket-card">
+
+                <h3>
+                    {{ ticket.title }}
+                </h3>
+
+                <p>
+
+                    {{ ticket.message }}
+
+                </p>
+
+                <span class="status">
+
+                    {{ ticket.get_status_display }}
+
+                </span>
+
+                <small>
+
+                    {{ ticket.created_at|date:"Y/m/d H:i" }}
+
+                </small>
+
+                {% if ticket.answer %}
+
+                    <div class="answer">
+
+                        <strong>
+
+                            پاسخ پشتیبانی
+
+                        </strong>
+
+                        <p>
+
+                            {{ ticket.answer }}
+
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        {% empty %}
+
+            <p>
+
+                هنوز تیکتی ثبت نکرده‌اید.
+
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,105 @@
+.post-container{
+
+    max-width:900px;
+
+    margin:auto;
+
+    padding:30px;
+
+}
+
+.post-card{
+
+    background:#fff;
+
+    padding:35px;
+
+    border-radius:18px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+
+}
+
+.post-card h2{
+
+    margin-bottom:30px;
+
+    text-align:center;
+
+    color:#1976d2;
+
+}
+
+.form-group{
+
+    margin-bottom:22px;
+
+}
+
+.form-group label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    font-weight:bold;
+
+}
+
+.form-control{
+
+    width:100%;
+
+    padding:12px;
+
+    border:1px solid #ddd;
+
+    border-radius:10px;
+
+    font-size:15px;
+
+}
+
+textarea{
+
+    resize:vertical;
+
+}
+
+button{
+
+    width:100%;
+
+    padding:14px;
+
+    background:#1976d2;
+
+    color:white;
+
+    border:none;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    transition:.3s;
+
+}
+
+button:hover{
+
+    background:#125ea7;
+
+}
+
+.error{
+
+    color:red;
+
+    margin-top:8px;
+
+    font-size:13px;
+
+}

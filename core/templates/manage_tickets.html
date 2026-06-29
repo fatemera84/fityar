@@ -1,0 +1,118 @@
+{% extends "dashboard_base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'styles/manage_tickets.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="tickets-container">
+
+    <h2>
+        مدیریت تیکت‌های پشتیبانی
+    </h2>
+
+    {% for ticket in tickets %}
+
+    <div class="ticket-card">
+
+        <div class="ticket-header">
+
+            <h3>
+                {{ ticket.title }}
+            </h3>
+
+            <span class="status">
+
+                {{ ticket.get_status_display }}
+
+            </span>
+
+        </div>
+
+        <p>
+
+            <strong>کاربر:</strong>
+
+            {{ ticket.user.username }}
+
+        </p>
+
+        <p>
+
+            <strong>تاریخ:</strong>
+
+            {{ ticket.created_at|date:"Y/m/d H:i" }}
+
+        </p>
+
+        <hr>
+
+        <p>
+
+            {{ ticket.message }}
+
+        </p>
+
+        {% if ticket.answer %}
+
+        <div class="answer-box">
+
+            <strong>
+
+                پاسخ ثبت شده
+
+            </strong>
+
+            <p>
+
+                {{ ticket.answer }}
+
+            </p>
+
+        </div>
+
+        {% else %}
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <input
+                type="hidden"
+                name="ticket_id"
+                value="{{ ticket.id }}"
+            >
+
+            <textarea
+                name="answer"
+                rows="4"
+                placeholder="پاسخ را بنویسید..."
+            ></textarea>
+
+            <button type="submit">
+
+                ثبت پاسخ
+
+            </button>
+
+        </form>
+
+        {% endif %}
+
+    </div>
+
+    {% empty %}
+
+        <p>
+
+            هنوز تیکتی ثبت نشده است.
+
+        </p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

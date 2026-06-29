@@ -10,12 +10,13 @@
         داشبورد
     </title>
 
-    <link rel="stylesheet" href="{% static 'styles/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'styles/dashboard.css' %} ?v=1">
 
     {% block extra_css %}
     {% endblock %}
 
 </head>
+
 
 <body>
 
@@ -25,11 +26,57 @@
 
         <div class="user-box">
 
-            <strong>
-                {{ user.username }}
-            </strong>
+            <strong>{{ user.username }}</strong>
 
         </div>
+
+        {% if is_coach %}
+
+        <div class="referral-card">
+
+            <h3>🎁 کد معرف شما</h3>
+
+            <div class="referral-code">
+
+                {{ referral_code }}
+
+            </div>
+
+            <button class="copy-btn" onclick="copyCode()">
+
+                 کپی کد
+
+            </button>
+
+            <div class="referral-count">
+
+                 افراد معرفی شده:
+                <strong>{{ referred_count }}</strong>
+
+            </div>
+
+            {% if referred_users %}
+
+            <div class="referred-list">
+
+                {% for athlete in referred_users %}
+
+                    <div class="referred-item">
+
+                        {{ athlete.user.username }}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
 
         {% if is_athlete %}
 
@@ -49,7 +96,12 @@
                 مربی من
             </a>
 
+            <a href="{% url 'my_tickets' %}" class="menu-item">
+                تیکت‌های پشتیبانی
+            </a>
+
         {% endif %}
+
 
         {% if is_coach %}
 
@@ -61,36 +113,55 @@
                 ورزشکاران من
             </a>
 
+            <a href="{% url 'my_tickets' %}" class="menu-item">
+                تیکت‌های پشتیبانی
+            </a>
+
         {% endif %}
 
+
+        {% if user.is_staff %}
+
+            <a href="{% url 'manage_tickets' %}" class="menu-item">
+                مدیریت تیکت‌ها
+            </a>
+
+        {% endif %}
+
+
         <a href="{% url 'logout' %}" class="menu-item logout">
+
             خروج از حساب
+
         </a>
 
     </div>
 
+
+
     <div class="content-area">
 
-            {% for notification in latest_notifications %}
+        {% for notification in latest_notifications %}
 
-                <div class="notification-alert">
+            <div class="notification-alert">
 
-                    <span>
-                        🔔 {{ notification.message }}
-                    </span>
+                <span>
 
-                    <a
-                     href="{% url 'mark_notification_read' notification.id %}"
-                        class="close-notification"
-                    >
-                         ×
-                    </a>
+                    🔔 {{ notification.message }}
 
-                </div>
+                </span>
 
-            {% endfor %}
+                <a href="{% url 'mark_notification_read' notification.id %}"
 
-        
+                   class="close-notification">
+
+                    ×
+
+                </a>
+
+            </div>
+
+        {% endfor %}
 
         {% block content %}
         {% endblock %}
@@ -98,6 +169,19 @@
     </div>
 
 </div>
+
+
+<script>
+
+function copyCode(){
+
+    navigator.clipboard.writeText("{{ referral_code }}");
+
+    alert("کد معرف کپی شد.");
+
+}
+
+</script>
 
 </body>
 

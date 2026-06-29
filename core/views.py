@@ -27,57 +27,44 @@ import random
 from django.core.mail import send_mail
 from .models import EmailVerification
 from .forms import VerifyEmailForm
+from .forms import TicketForm
+from .models import Ticket
+from .models import Post
+from .forms import PostForm
 
 def home(request):
-    return render(request, 'home.html')
+
+    posts = Post.objects.filter(
+        is_published=True
+    ).order_by(
+        "-created_at"
+    )[:3]
+
+    return render(
+        request,
+        "home.html",
+        {
+            "posts": posts
+        }
+    )
 
 #register
 def register(request):
-
     if request.method == "POST":
-
-        form = CustomUserCreationForm(
-            request.POST
-        )
-
+        form = CustomUserCreationForm(request.POST)
         if form.is_valid():
-
-            user = form.save(
-                commit=False
-            )
-
+            user = form.save(commit=False)
             user.is_active = False
-
             user.save()
-
-            role = form.cleaned_data.get(
-                "role"
-            )
-
+            role = form.cleaned_data.get("role")
             if role == "athlete":
-
-                Athlete.objects.create(
-                    user=user
-                )
-
+                Athlete.objects.create(user=user)
             elif role == "coach":
-
-                Coach.objects.create(
-                    user=user,
-                    specialization="عمومی"
-                )
-
-            code = str(
-                random.randint(
-                    100000,
-                    999999
-                )
-            )
-
-            EmailVerification.objects.create(
-                user=user,
-                code=code
-            )
+                Coach.objects.create(user=user,specialization="عمومی")
+            code = str(random.randint(100000,999999))
+            
+            #email validation
+            EmailVerification.objects.create(user=user,code=code)
 
             send_mail(
                 "کد تایید حساب",
@@ -86,7 +73,6 @@ def register(request):
                 [user.email],
                 fail_silently=False
             )
-
             request.session[
                 "verify_user_id"
             ] = user.id
@@ -94,7 +80,6 @@ def register(request):
             return redirect(
                 "verify_email"
             )
-
     else:
 
         form = CustomUserCreationForm()
@@ -241,16 +226,31 @@ def athlete_profile_edit(request):
         context
     )
 
+#dashboard
 @login_required
 def dashboard(request):
 
+    is_athlete = request.user.is_athlete()
+    is_coach = request.user.is_coach()
+
     context = {
-        "is_athlete": request.user.is_athlete(),
-        "is_coach": request.user.is_coach(),
+        "is_athlete": is_athlete,
+        "is_coach": is_coach,
     }
+
+    if is_coach:
+
+        coach = request.user.coach_profile
+
+        context["referral_code"] = coach.referral_code
+
+        context["referred_count"] = coach.referred_athletes.count()
+
+        context["referred_users"] = coach.referred_athletes.all()
 
     return render(request,"dashboard_base.html",context)
 
+#coach list
 @login_required
 def coach_list(request):
     return render(request, "coach_list.html")
@@ -298,16 +298,10 @@ def coach_profile_edit(request):
     )
 
 #coach_list
-@login_required
 def coach_list(request):
-
     coaches = Coach.objects.filter(is_active=True)
+    return render(request,"coach_list.html",{"coaches": coaches})
 
-    return render(
-        request,
-        "coach_list.html",
-        {"coaches": coaches}
-    )
 #reservations
 @login_required
 def reserve_coach(request, coach_id):
@@ -335,7 +329,7 @@ def reserve_coach(request, coach_id):
 
     return redirect("my_reservations")
 
-@login_required
+#coach deatail
 def coach_detail(request, coach_id):
 
     coach = get_object_or_404(
@@ -729,6 +723,7 @@ def chat_view(request, user_id):
             "other_user": other_user
         }
     )
+
 #notifications
 @login_required
 def notifications(request):
@@ -750,6 +745,7 @@ def notifications(request):
             "notifications": notifications
         }
     )
+
 #notification mark 
 @login_required
 def mark_notification_read(
@@ -953,3 +949,208 @@ def edit_diet_plan(
             "form": form
         }
     )
+# Ticket
+@login_required
+def my_tickets(request):
+
+    if request.method == "POST":
+
+        form = TicketForm(request.POST)
+
+        if form.is_valid():
+
+            ticket = form.save(commit=False)
+
+            ticket.user = request.user
+
+            ticket.save()
+
+            Notification.objects.create(
+                user=request.user,
+                message="تیکت شما با موفقیت ثبت شد."
+            )
+
+            return redirect("my_tickets")
+
+    else:
+
+        form = TicketForm()
+
+    tickets = Ticket.objects.filter(
+        user=request.user
+    ).order_by("-created_at")
+
+    return render(
+        request,
+        "my_tickets.html",
+        {
+            "form": form,
+            "tickets": tickets
+        }
+    )
+
+# Manage Tickets
+@login_required
+def manage_tickets(request):
+
+    if not request.user.is_staff:
+        return redirect("home")
+
+    if request.method == "POST":
+
+        ticket = get_object_or_404(
+            Ticket,
+            id=request.POST.get("ticket_id")
+        )
+
+        answer = request.POST.get("answer")
+
+        if answer:
+
+            ticket.answer = answer
+            ticket.status = "answered"
+            ticket.save()
+
+            Notification.objects.create(
+                user=ticket.user,
+                message="پشتیبانی به تیکت شما پاسخ داد."
+            )
+
+        return redirect("manage_tickets")
+
+    tickets = Ticket.objects.all().order_by("-created_at")
+
+    return render(
+        request,
+        "manage_tickets.html",
+        {
+            "tickets": tickets
+        }
+    )
+
+#creat post 
+@login_required
+def create_post(request):
+
+    if not request.user.is_staff:
+        return redirect("home")
+
+    if request.method == "POST":
+
+        form = PostForm(
+            request.POST,
+            request.FILES
+        )
+
+        if form.is_valid():
+
+            post = form.save(
+                commit=False
+            )
+
+            post.author = request.user
+
+            post.save()
+
+            return redirect(
+                "manage_posts"
+            )
+
+    else:
+
+        form = PostForm()
+
+    return render(
+        request,
+        "create_post.html",
+        {
+            "form": form
+        }
+    )
+
+#manage post 
+@login_required
+def manage_posts(request):
+
+    if not request.user.is_staff:
+        return redirect("home")
+
+    posts = Post.objects.all().order_by(
+        "-created_at"
+    )
+
+    return render(
+        request,
+        "manage_posts.html",
+        {
+            "posts":posts
+        }
+    )
+
+#delete post 
+@login_required
+def delete_post(request, post_id):
+
+    if not request.user.is_staff:
+        return redirect("home")
+
+    post = get_object_or_404(
+        Post,
+        id=post_id
+    )
+
+    post.delete()
+
+    return redirect("manage_posts")
+
+#edit post 
+@login_required
+def edit_post(request, post_id):
+
+    if not request.user.is_staff:
+        return redirect("home")
+
+    post = get_object_or_404(
+        Post,
+        id=post_id
+    )
+
+    if request.method == "POST":
+
+        form = PostForm(
+            request.POST,
+            request.FILES,
+            instance=post
+        )
+
+        if form.is_valid():
+
+            form.save()
+
+            return redirect(
+                "manage_posts"
+            )
+
+    else:
+
+        form = PostForm(
+            instance=post
+        )
+
+    return render(
+        request,
+        "create_post.html",
+        {
+            "form": form
+        }
+    )
+
+def post_detail(request, post_id):
+
+    post = get_object_or_404(Post,id=post_id,is_published=True)
+    return render(request,"post_detail.html",{"post": post})
+
+#about us 
+def about(request):
+
+    return render(request,"aboutus.html")

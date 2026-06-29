@@ -2,7 +2,8 @@ from django.db import models
 from django.contrib.auth.models import AbstractUser
 from django.utils.translation import gettext_lazy as _
 from django.conf import settings
-
+import uuid
+#user
 class User(AbstractUser):
     referral_code = models.CharField(max_length=10, unique=True, blank=True, null=True, help_text="کد معرف کاربر")
     is_verified = models.BooleanField(default=False) 
@@ -48,9 +49,18 @@ class Athlete(models.Model):
     weight = models.PositiveIntegerField(verbose_name="وزن (کیلوگرم)", null=True, blank=True)
     age = models.PositiveIntegerField(verbose_name="سن", null=True, blank=True)
     goal = models.CharField(max_length=20, choices=GOAL_CHOICES, verbose_name="هدف ورزشی", null=True, blank=True)
+    referred_by = models.ForeignKey(
+    "Coach",
+    on_delete=models.SET_NULL,
+    null=True,
+    blank=True,
+    related_name="referred_athletes",
+    verbose_name="معرف"
+)
     def __str__(self):
         return f"پروفایل {self.user.username}"
-
+    
+    
 # Coach
 class Coach(models.Model):
 
@@ -91,7 +101,23 @@ class Coach(models.Model):
             self.total_reviews = 0
 
         self.save()
-    
+
+    referral_code = models.CharField(
+    max_length=12,
+    unique=True,
+    blank=True,
+    verbose_name="کد معرف"
+)
+
+    def save(self, *args, **kwargs):
+
+        if not self.referral_code:
+
+            self.referral_code = str(uuid.uuid4())[:8].upper()
+
+        super().save(*args, **kwargs)
+
+
 # Training program
 class TrainingProgram(models.Model):
     coach = models.ForeignKey(Coach, on_delete=models.CASCADE, related_name='programs')
@@ -273,3 +299,44 @@ class CoachAthlete(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     is_active = models.BooleanField(default=True)
+
+#ticket 
+class Ticket(models.Model):
+
+    STATUS_CHOICES = [
+        ("open", "در انتظار پاسخ"),
+        ("answered", "پاسخ داده شده"),
+        ("closed", "بسته شده"),
+    ]
+
+    user = models.ForeignKey(User,on_delete=models.CASCADE,related_name="tickets")
+    title = models.CharField(max_length=150)
+    message = models.TextField()
+    answer = models.TextField(blank=True,null=True)
+    status = models.CharField(max_length=20,choices=STATUS_CHOICES,default="open")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    def __str__(self):
+        return self.title
+    
+#post
+class Post(models.Model):
+
+    CATEGORY_CHOICES = [
+        ("article", "مقاله"),
+        ("news", "خبر"),
+        ("offer", "تخفیف"),
+    ]
+
+    title = models.CharField(max_length=200)
+    category = models.CharField(max_length=20,choices=CATEGORY_CHOICES,default="article")
+    summary = models.CharField(max_length=300)
+    content = models.TextField()
+    image = models.ImageField(upload_to="posts/")
+    author = models.ForeignKey(User,on_delete=models.CASCADE)
+    is_published = models.BooleanField( default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    
+    def __str__(self):
+        return self.title   

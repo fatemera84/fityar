@@ -1,0 +1,60 @@
+{% extends "dashboard_base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'styles/create_post.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="post-container">
+
+    <div class="post-card">
+
+        <h2>
+            ثبت مطلب جدید
+        </h2>
+
+        <form method="post" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            {% for field in form %}
+
+                <div class="form-group">
+
+                    <label>
+
+                        {{ field.label }}
+
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.errors %}
+
+                        <div class="error">
+
+                            {{ field.errors }}
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit">
+
+                ثبت مطلب
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -30,7 +30,7 @@ ALLOWED_HOSTS = ["*"]
 
 AUTH_USER_MODEL = 'core.User'
 
-MEDIA_URL = '/media/' # این URL برای دسترسی به فایل‌ها استفاده میشه
+MEDIA_URL = '/media/' #for files
 
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 

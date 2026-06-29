@@ -1,0 +1,96 @@
+{% extends "dashboard_base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'styles/manage_posts.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="posts-container">
+
+    <div class="page-header">
+
+        <h2>
+            مدیریت مطالب
+        </h2>
+
+        <a href="{% url 'create_post' %}" class="add-btn">
+            + ثبت مطلب جدید
+        </a>
+
+    </div>
+
+    {% for post in posts %}
+
+    <div class="post-card">
+
+        <img src="{{ post.image.url }}" alt="">
+
+        <div class="post-info">
+
+            <h3>
+
+                {{ post.title }}
+
+            </h3>
+
+            <p>
+
+                {{ post.get_category_display }}
+
+            </p>
+
+            <p>
+
+                {{ post.created_at|date:"Y/m/d" }}
+
+            </p>
+
+            {% if post.is_published %}
+
+                <span class="published">
+
+                    منتشر شده
+
+                </span>
+
+            {% else %}
+
+                <span class="draft">
+
+                    پیش نویس
+
+                </span>
+
+            {% endif %}
+
+        </div>
+
+        <div class="post-actions">
+
+            <a href="{% url 'edit_post' post.id %}">
+                ویرایش
+            </a>
+
+            <a href="{% url 'delete_post' post.id %}">
+                حذف
+            </a>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <p>
+
+        هنوز مطلبی ثبت نشده است.
+
+    </p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

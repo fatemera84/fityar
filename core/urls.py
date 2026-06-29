@@ -36,6 +36,14 @@ urlpatterns = [
     path("notifications/",views.notifications,name="notifications"),
     path("notification/<int:notification_id>/read/",views.mark_notification_read,name="mark_notification_read"),
     path("verify-email/",views.verify_email,name="verify_email"),
-]
-
+    path("tickets/",views.my_tickets,name="my_tickets"),
+    path("admin/tickets/",views.manage_tickets,name="manage_tickets"),
+    path("manage-tickets/",views.manage_tickets,name="manage_tickets"),
+    path("posts/create/",views.create_post,name="create_post"),
+    path("posts/manage/",views.manage_posts,name="manage_posts"),
+    path("posts/<int:post_id>/edit/",views.edit_post,name="edit_post"),
+    path("posts/<int:post_id>/delete/",views.delete_post, name="delete_post"),
+    path("posts/<int:post_id>/",views.post_detail,name="post_detail"),
+    path("aboutUS/" , views.about , name = "aboutus"),
+    ]
 

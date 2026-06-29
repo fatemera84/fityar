@@ -1,65 +1,185 @@
 {% load static %}
-<!doctype html>
-<html lang="fa" dir=" rtl">
-  <head>
-    <meta charset="UTF-8" />
-    <title>{% block title %}سامانه ورزشی{% endblock %}</title>
 
-    <link rel="stylesheet" href="{% static 'styles/normalize.css' %}" />
-    <link rel="stylesheet" href="{% static 'styles/base.css' %}" />
-    {% block extra_css %}{% endblock %}
+<!DOCTYPE html>
 
-  </head>
+<html lang="fa" dir="rtl">
 
-  <body>
-    <header class="site-header">
-      <div class="container nav">
-        <h1 class="logo">MySite</h1>
+<head>
 
-       <ul class="nav-menu">
 
-    <li>
-        <a href="{% url 'home' %}">خانه</a>
-    </li>
+<meta charset="UTF-8">
 
-    {% if user.is_authenticated %}
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>
+
+    {% block title %}فیت‌یار{% endblock %}
+
+</title>
+
+<link rel="stylesheet" href="{% static 'styles/normalize.css' %}">
+
+<link rel="stylesheet" href="{% static 'styles/base.css' %}?v=5">
+
+{% block extra_css %}
+{% endblock %}
+
+
+</head>
+
+<body>
+
+<header class="site-header">
+
+
+<div class="container nav">
+
+   
+
+    <ul class="nav-menu">
 
         <li>
-            <a href="{% url 'dashboard' %}">
+
+            <a href="{% url 'home' %}">
+
+                خانه
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="{% url 'coach_list' %}">
+
+                مربیان
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="{% url 'aboutus' %}">
+
+                درباره ما
+
+            </a>
+
+        </li>
+
+    </ul>
+
+
+    
+
+    <div class="nav-buttons">
+
+        {% if user.is_authenticated %}
+
+            <a href="{% url 'dashboard' %}" class="btn-outline">
+
                 حساب من
-            </a>
-        </li>
 
-        <li>
-            <a href="{% url 'logout' %}">
+            </a>
+
+            <a href="{% url 'logout' %}" class="btn-primary">
+
                 خروج
+
             </a>
-        </li>
 
-    {% else %}
+        {% else %}
 
-        <li>
-            <a href="{% url 'register' %}">
-                ثبت نام
-            </a>
-        </li>
+            <a href="{% url 'login' %}" class="btn-outline">
 
-        <li>
-            <a href="{% url 'login' %}">
                 ورود
+
             </a>
-        </li>
 
-    {% endif %}
+            <a href="{% url 'register' %}" class="btn-primary">
 
-</ul>
-      </div>
-    </header>
+                ثبت نام
 
-    <main class="container">{% block content %} {% endblock %}</main>
+            </a>
 
-    <footer class="site-footer">
-      <p>© 2026 MySite</p>
-    </footer>
-  </body>
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+</header>
+
+<main>
+
+
+{% block content %}
+
+{% endblock %}
+
+
+</main>
+
+<footer class="site-footer">
+
+
+<div class="footer-container">
+
+    <div class="footer-section">
+
+        <h3>
+
+            فیت‌یار
+
+        </h3>
+
+        <p>
+
+            سامانه آنلاین ارتباط بین مربیان و ورزشکاران
+
+        </p>
+
+    </div>
+
+
+    <div class="footer-section">
+
+        <h3>
+
+            ارتباط با ما
+
+        </h3>
+
+        <p>
+
+            📧 support@fityar.ir
+
+        </p>
+
+        <p>
+
+            ☎ 021-12345678
+
+        </p>
+
+    </div>
+
+</div>
+
+<div class="copyright">
+
+    © 2026 تمامی حقوق برای فیت‌یار محفوظ است.
+
+</div>
+
+
+</footer>
+
+</body>
+
 </html>
+
+
+

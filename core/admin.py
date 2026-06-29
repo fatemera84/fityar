@@ -13,6 +13,7 @@ from .models import Review
 from .models import Notification
 from .models import Payment
 from .models import Reservation
+from .models import Post
 admin.site.register(User, UserAdmin)
 
 admin.site.register(Athlete)
@@ -26,3 +27,4 @@ admin.site.register(Review)
 admin.site.register(Notification)
 admin.site.register(Payment)
 admin.site.register(Reservation)
+admin.site.register(Post)

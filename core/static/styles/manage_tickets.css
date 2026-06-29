@@ -1,0 +1,107 @@
+.tickets-container{
+
+    max-width:1000px;
+
+    margin:auto;
+
+}
+
+.tickets-container h2{
+
+    margin-bottom:30px;
+
+}
+
+.ticket-card{
+
+    background:#fff;
+
+    border-radius:15px;
+
+    padding:25px;
+
+    margin-bottom:25px;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+
+}
+
+.ticket-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:15px;
+
+}
+
+.status{
+
+    background:#00bcd4;
+
+    color:white;
+
+    padding:6px 14px;
+
+    border-radius:20px;
+
+    font-size:13px;
+
+}
+
+.ticket-card textarea{
+
+    width:100%;
+
+    padding:12px;
+
+    margin-top:15px;
+
+    border-radius:10px;
+
+    border:1px solid #ddd;
+
+    resize:vertical;
+
+}
+
+.ticket-card button{
+
+    margin-top:15px;
+
+    background:#00bcd4;
+
+    color:white;
+
+    border:none;
+
+    padding:10px 25px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+}
+
+.ticket-card button:hover{
+
+    background:#0097a7;
+
+}
+
+.answer-box{
+
+    margin-top:20px;
+
+    background:#f7f7f7;
+
+    padding:15px;
+
+    border-right:4px solid #00bcd4;
+
+    border-radius:10px;
+
+}

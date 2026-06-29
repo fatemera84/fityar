@@ -1,58 +1,134 @@
 {% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+
+فیت‌یار | خانه
+
+{% endblock %}
+
+{% block extra_css %}
+
+<link rel="stylesheet" href="{% static 'styles/home.css' %}">
+
+{% endblock %}
 
 {% block content %}
 
-<style>
-  .home-container{
-    direction:rtl;
-    min-height:80vh;
-    padding:40px;
-}
-
-   .main-content{
-    max-width:900px;
-    margin:auto;
-    background:white;
-    border-radius:12px;
-    padding:40px;
-    box-shadow:0 0 10px rgba(0,0,0,0.1);
-}
+<section class="hero">
 
 
-    .welcome-box{
-        text-align:center;
-        padding:50px 20px;
-    }
+<img
+    src="{% static 'images/gym_1.png' %}"
+    class="hero-image"
+    alt="Fitness Hero"
+>
 
-    .welcome-box h1{
-        color:#222;
-        margin-bottom:15px;
-    }
+<div class="hero-overlay"></div>
 
-    .welcome-box p{
-        color:#666;
-        font-size:18px;
-    }
-</style>
+<div class="hero-content">
 
-<div class="home-container">
+    <h1>
+
+        تمرین حرفه‌ای را با فیت‌یار آغاز کنید
+
+    </h1>
+
+    <p>
+
+        با بهترین مربیان کشور ارتباط بگیرید و برنامه تمرینی اختصاصی دریافت کنید.
+
+    </p>
+
+    {% if user.is_authenticated %}
+
+        <a href="{% url 'dashboard' %}" class="hero-btn">
+
+            ورود به داشبورد
+
+        </a>
+
+    {% else %}
+
+        <a href="{% url 'register' %}" class="hero-btn">
+
+            ثبت نام رایگان
+
+        </a>
+
+    {% endif %}
+
+</div>
 
 
-    <div class="main-content">
+</section>
 
-        <div class="welcome-box">
+<section class="latest-posts">
 
-            <h1>
-                خوش آمدید
-            </h1>
+
+<div class="section-title">
+
+    <h2>
+
+        آخرین مقالات
+
+    </h2>
+
+    <p>
+
+        جدیدترین مطالب آموزشی در زمینه ورزش و سلامتی
+
+    </p>
+
+</div>
+
+<div class="posts-grid">
+
+    {% for post in posts %}
+
+    <div class="post-card">
+
+        <img src="{{ post.image.url }}" alt="{{ post.title }}">
+
+        <div class="post-content">
+
+            <h3>
+
+                {{ post.title }}
+
+            </h3>
 
             <p>
-                تست صفحه اصلی
+
+                {{ post.summary|truncatechars:120 }}
+
             </p>
+
+            <a href="{% url 'post_detail' post.id %}">
+
+                ادامه مطلب
+
+            </a>
 
         </div>
 
     </div>
 
+    {% empty %}
+
+    <div class="no-post">
+
+        هنوز مقاله‌ای منتشر نشده است.
+
+    </div>
+
+    {% endfor %}
+
 </div>
+
+
+</section>
+
 {% endblock %}
+
+
