@@ -1,0 +1,1 @@
+web: gunicorn sport_site.wsgi

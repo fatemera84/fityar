@@ -1,0 +1,48 @@
+{% extends "dashboard_base.html" %}
+{% load static %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'styles/coach_list.css' %}">
+{% endblock %}
+{% block content %}
+
+<div class="list-container">
+
+    <h2>لیست مربیان</h2>
+
+    <div class="coach-grid">
+
+        {% for coach in coaches %}
+
+            <div class="coach-card">
+
+                <div class="coach-name">
+                    {{ coach.user.username }}
+                </div>
+
+                <div class="coach-info">
+                    <p><b>تخصص:</b> {{ coach.specialization }}</p>
+                    <p><b>سابقه:</b> {{ coach.experience_years }} سال</p>
+                </div>
+
+                <div class="coach-rating">
+                    ⭐ {{ coach.rating }} / 5
+                    ({{ coach.total_reviews }} نظر)
+                </div>
+
+                <a href="{% url 'coach_detail' coach.id %}" class="btn">
+                 مشاهده پروفایل
+                </a>
+
+            </div>
+
+        {% empty %}
+
+            <p>فعلاً مربی‌ای ثبت نشده است.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

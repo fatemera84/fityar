@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>داشبورد</title>
+    <link rel="stylesheet" href="{% static 'styles/dashboard.css' %}">
+    {% block extra_css %}
+    {% endblock %}
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <div class="sidebar">
+
+        <div class="user-box">
+            <strong>{{ user.username }}</strong>
+        </div>
+
+        {% if is_athlete %}
+
+            <a href="{% url 'athlete_profile_edit' %}" class="menu-item">
+                ویرایش پروفایل
+            </a>
+
+            <a href="{% url 'coach_list' %}" class="menu-item">
+                مربیان
+            </a>
+
+            <a href="{% url 'my_reservations' %}" class="menu-item">
+                رزروهای من
+            </a>
+
+
+        {% endif %}
+
+        {% if is_coach %}
+
+            <a href="{% url 'coach_profile_edit' %}" class="menu-item">
+                ویرایش پروفایل
+            </a>
+
+            <a href="#" class="menu-item">
+                ورزشکاران من
+            </a>
+
+            <a href="#" class="menu-item">
+                برنامه‌های تمرینی
+            </a>
+
+        {% endif %}
+
+        <a href="{% url 'logout' %}" class="menu-item logout">
+            خروج از حساب
+        </a>
+
+    </div>
+
+    <div class="content-area">
+
+        {% block content %}
+        {% endblock %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

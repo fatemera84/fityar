@@ -1,0 +1,122 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+<style>
+    .coach-profile{
+    max-width:700px;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+
+.coach-profile h2{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.info-box p{
+    margin:15px 0;
+    line-height:1.8;
+}
+
+.reserve-btn{
+    display:block;
+    text-align:center;
+    margin-top:30px;
+    padding:14px;
+    background:#00bcd4;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+.reserve-btn:hover{
+    background:#0097a7;
+}
+</style>
+<div class="coach-profile">
+
+    <h2>{{ coach.user.username }}</h2>
+
+    <div class="info-box">
+
+        <p>
+            <strong>جنسیت:</strong>
+            {{ coach.get_gender_display }}
+        </p>
+
+        <p>
+            <strong>تخصص:</strong>
+            {{ coach.specialization }}
+        </p>
+
+        <p>
+            <strong>تحصیلات:</strong>
+            {{ coach.education }}
+        </p>
+
+        <p>
+            <strong>سابقه کاری:</strong>
+            {{ coach.experience_years }} سال
+        </p>
+
+        <p>
+            <strong>امتیاز:</strong>
+            ⭐ {{ coach.rating }}
+        </p>
+
+        <p>
+            <strong>تعداد نظرات:</strong>
+            {{ coach.total_reviews }}
+        </p>
+
+        <p>
+            <strong>درباره مربی:</strong>
+            <br>
+            {{ coach.bio }}
+        </p>
+
+    </div>
+
+    <a href="{% url 'reserve_coach' coach.id %}" class="reserve-btn">
+    رزرو مربی
+    </a>
+
+    <a href="{% url 'add_review' coach.id %}">
+    ثبت نظر و امتیاز
+    </a>
+
+</div>
+<h3>نظرات ورزشکاران</h3>
+
+{% for review in reviews %}
+
+<div class="review-card">
+
+    <strong>
+        {{ review.athlete.user.username }}
+    </strong>
+
+    <p>
+        امتیاز:
+        ⭐ {{ review.rating }}
+    </p>
+
+    <p>
+        {{ review.comment }}
+    </p>
+
+</div>
+
+{% empty %}
+
+<p>
+    هنوز نظری ثبت نشده است.
+</p>
+
+{% endfor %}
+
+{% endblock %}

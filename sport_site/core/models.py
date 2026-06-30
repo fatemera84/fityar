@@ -1,0 +1,242 @@
+from django.db import models
+from django.contrib.auth.models import AbstractUser
+from django.utils.translation import gettext_lazy as _
+
+
+class User(AbstractUser):
+    referral_code = models.CharField(max_length=10, unique=True, blank=True, null=True, help_text="کد معرف کاربر")
+    is_verified = models.BooleanField(default=False) # برای مدیریت وضعیت حساب (غیرفعال/فعال)
+    
+    def __str__(self):
+        return self.username
+    
+    def is_athlete(self):
+        return hasattr(self, 'athlete')
+
+    def is_coach(self):
+        return hasattr(self, 'coach_profile')
+#Athlete
+class Athlete(models.Model):
+    GENDER_CHOICES = [
+        ('M', 'آقا'),
+        ('F', 'خانم'),
+    ]
+
+    GOAL_CHOICES = [
+        ('weight_loss', 'کاهش وزن'),
+        ('muscle_gain', 'عضله‌سازی'),
+        ('fitness', 'آمادگی جسمانی و سلامت'),
+        ('powerlifting', 'افزایش قدرت'),
+    ]
+
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    gender = models.CharField(max_length=1, choices=GENDER_CHOICES, verbose_name="جنسیت", null=True, blank=True)
+    height = models.PositiveIntegerField(verbose_name="قد (سانتی‌متر)", null=True, blank=True)
+    weight = models.PositiveIntegerField(verbose_name="وزن (کیلوگرم)", null=True, blank=True)
+    age = models.PositiveIntegerField(verbose_name="سن", null=True, blank=True)
+    goal = models.CharField(max_length=20, choices=GOAL_CHOICES, verbose_name="هدف ورزشی", null=True, blank=True)
+    def __str__(self):
+        return f"پروفایل {self.user.username}"
+
+# Coach
+class Coach(models.Model):
+
+    GENDER_CHOICES = [
+        ('M', 'آقا'),
+        ('F', 'خانم'),
+    ]
+
+    user = models.OneToOneField(User,on_delete=models.CASCADE,related_name='coach_profile')
+    gender = models.CharField(max_length=1,choices=GENDER_CHOICES,verbose_name="جنسیت",null=True,blank=True)
+    specialization = models.CharField(max_length=100,verbose_name="تخصص",blank=True)
+    education = models.CharField(max_length=150,verbose_name="تحصیلات",blank=True)
+    experience_years = models.PositiveIntegerField(verbose_name="تجربه کاری",null=True,blank=True)
+    bio = models.TextField(blank=True)
+    rating = models.DecimalField(max_digits=3,decimal_places=2,default=0)
+    total_reviews = models.IntegerField(default=0)
+    is_active = models.BooleanField(default=True)
+    def __str__(self):
+        return f"پروفایل {self.user.username}"
+    
+    def update_rating(self):
+
+        reviews = self.reviews.all()
+
+        if reviews.exists():
+
+            avg = sum(
+                review.rating for review in reviews
+        )      / reviews.count()
+
+            self.rating = round(avg, 1)
+
+            self.total_reviews = reviews.count()
+
+        else:
+
+            self.rating = 0
+            self.total_reviews = 0
+
+        self.save()
+    
+# Training program
+class TrainingProgram(models.Model):
+    coach = models.ForeignKey(Coach, on_delete=models.CASCADE, related_name='programs')
+    title = models.CharField(max_length=200)
+    description = models.TextField()
+    duration_days = models.IntegerField(help_text="تعداد روزهای برنامه")
+    created_at = models.DateTimeField(auto_now_add=True)
+    is_active = models.BooleanField(default=True)
+
+    def __str__(self):
+        return self.title
+
+# Diet plan
+class DietPlan(models.Model):
+    coach = models.ForeignKey(Coach, on_delete=models.CASCADE, related_name='diet_plans')
+    title = models.CharField(max_length=200)
+    description = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.title
+
+# مدل ارتباطی بین ورزشکار و برنامه (برای رزرو و دریافت)
+class AthleteProgram(models.Model):
+    athlete = models.ForeignKey(Athlete, on_delete=models.CASCADE)
+    program = models.ForeignKey(TrainingProgram, on_delete=models.CASCADE)
+    status = models.CharField(max_length=20, choices=[
+        ('pending', 'در انتظار'),
+        ('active', 'فعال'),
+        ('completed', 'تکمیل شده'),
+        ('cancelled', 'لغو شده')
+    ], default='pending')
+    assigned_date = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = ('athlete', 'program')
+
+# progress report
+class ProgressReport(models.Model):
+    athlete = models.ForeignKey(Athlete, on_delete=models.CASCADE)
+    program = models.ForeignKey(TrainingProgram, on_delete=models.CASCADE, null=True, blank=True)
+    weight = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True)
+    notes = models.TextField(blank=True)
+    date = models.DateField(auto_now_add=True)
+
+    def __str__(self):
+        return f"گزارش {self.athlete.user.username} در تاریخ {self.date}"
+
+# مدل پیام‌ها (چت بین ورزشکار و مربی)
+class Message(models.Model):
+    sender = models.ForeignKey(User, on_delete=models.CASCADE, related_name='sent_messages')
+    receiver = models.ForeignKey(User, on_delete=models.CASCADE, related_name='received_messages')
+    content = models.TextField()
+    is_read = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['created_at']
+
+    def __str__(self):
+        return f"پیام از {self.sender.username} به {self.receiver.username}"
+
+# مدل نظرات و امتیازات
+class Review(models.Model):
+    athlete = models.ForeignKey(Athlete, on_delete=models.CASCADE)
+    coach = models.ForeignKey(Coach, on_delete=models.CASCADE, related_name='reviews')
+    rating = models.IntegerField(choices=[(i, i) for i in range(1, 6)], help_text="امتیاز از 1 تا 5")
+    comment = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"نظر {self.athlete.user.username} برای {self.coach.user.username}"
+    coach = models.ForeignKey(
+    Coach,
+    on_delete=models.CASCADE,
+    related_name="reviews"
+)
+# مدل اعلان‌ها
+class Notification(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='notifications')
+    message = models.CharField(max_length=255)
+    is_read = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.message
+
+#paymant 
+class Payment(models.Model):
+    athlete = models.ForeignKey(Athlete,on_delete=models.CASCADE)
+
+    coach = models.ForeignKey(Coach,on_delete=models.CASCADE)
+
+    amount = models.IntegerField()
+
+    status = models.BooleanField(default=False)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+#reservation
+from django.utils import timezone
+from datetime import timedelta
+
+class Reservation(models.Model):
+    status = models.CharField(
+    max_length=20,
+    choices=[
+        ("pending", "در انتظار پرداخت"),
+        ("active", "فعال"),
+        ("expired", "منقضی شده"),
+        ("cancelled", "لغو شده"),
+    ],
+    default="pending"
+)
+    athlete = models.ForeignKey(
+        Athlete,
+        on_delete=models.CASCADE
+    )
+
+    coach = models.ForeignKey(
+        Coach,
+        on_delete=models.CASCADE
+    )
+
+    price = models.PositiveIntegerField(
+        default=50000
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    expires_at = models.DateTimeField()
+
+    is_paid = models.BooleanField(
+        default=False
+    )
+
+    def save(self, *args, **kwargs):
+
+        if not self.expires_at:
+            self.expires_at = timezone.now() + timedelta(hours=24)
+
+        super().save(*args, **kwargs)
+#coach and athlete
+class CoachAthlete(models.Model):
+    coach = models.ForeignKey(
+        Coach,
+        on_delete=models.CASCADE,
+        related_name='athletes'
+    )
+
+    athlete = models.OneToOneField(
+        Athlete,
+        on_delete=models.CASCADE,
+        related_name='coach_relation'
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    is_active = models.BooleanField(default=True)
