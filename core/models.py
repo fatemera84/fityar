@@ -149,7 +149,7 @@ class DietPlan(models.Model):
     def __str__(self):
         return self.title
 
-# مدل ارتباطی بین ورزشکار و برنامه (برای رزرو و دریافت)
+
 class AthleteProgram(models.Model):
     athlete = models.ForeignKey(Athlete, on_delete=models.CASCADE)
     program = models.ForeignKey(TrainingProgram, on_delete=models.CASCADE)
@@ -227,13 +227,9 @@ class Notification(models.Model):
 #paymant 
 class Payment(models.Model):
     athlete = models.ForeignKey(Athlete,on_delete=models.CASCADE)
-
     coach = models.ForeignKey(Coach,on_delete=models.CASCADE)
-
     amount = models.IntegerField()
-
     status = models.BooleanField(default=False)
-
     created_at = models.DateTimeField(auto_now_add=True)
 
 #reservation
@@ -330,7 +326,7 @@ class Post(models.Model):
 
     title = models.CharField(max_length=200)
     category = models.CharField(max_length=20,choices=CATEGORY_CHOICES,default="article")
-    summary = models.CharField(max_length=300)
+    summary = models.CharField(max_length=500)
     content = models.TextField()
     image = models.ImageField(upload_to="posts/")
     author = models.ForeignKey(User,on_delete=models.CASCADE)

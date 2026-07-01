@@ -25,7 +25,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-9n#@1@-17n53o$19*_42ye&fzkx2!j4!3-y#bl19=rcwvkm(r&'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.environ.get("DEBUG", "False") == "True"
+#DEBUG = os.environ.get("DEBUG", "False") == "True"
+DEBUG = True
 
 ALLOWED_HOSTS = [
     ".onrender.com",
@@ -165,4 +166,4 @@ EMAIL_USE_TLS = True
 
 EMAIL_HOST_USER = "raeefateme84@gmail.com"
 
-EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD")
+EMAIL_HOST_PASSWORD = "kwng dszv ebfj nbcp"
