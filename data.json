@@ -1,1 +1,475 @@
-[{"model": "sessions.session", "pk": "orned1mijer2lhw8vfs9eb1xua5d2jbn", "fields": {"session_data": ".eJxVjEEOwiAQRe_C2pCh0zrFpfuegTAMSNVAUtqV8e7apAvd_vfefynntzW7rcXFzaIuitTpd2MfHrHsQO6-3KoOtazLzHpX9EGbnqrE5_Vw_w6yb_lbc2Am6VIPBgGFwIqxOELoIQonwZEMgQc0Q4SOgCikwZzRMrEFjOr9AdwDNzA:1wU1ht:n2k7da5fYXQm6O_wzqukokrQ9FDTZ3j2JyYc1ZgLPR8", "expire_date": "2026-06-15T12:25:25.692Z"}}, {"model": "sessions.session", "pk": "vzypkoq8dvzuubcunkygz8vt5hpcp3f2", "fields": {"session_data": "e30:1wGYu8:VAk_d5RBNIj0-JZjNa4PpaVMPxBFfKeIVWEZYmILUko", "expire_date": "2026-05-09T09:02:24.929Z"}}, {"model": "sessions.session", "pk": "wmk6b5vnjiph6ehr2j988fwc6izkfwc5", "fields": {"session_data": ".eJxVjMsOwiAQRf-FtSE8Bigu3fsNBJhBqgaS0q6M_65NutDtPefcFwtxW2vYBi1hRnZmjp1-txTzg9oO8B7brfPc27rMie8KP-jg1470vBzu30GNo37rAs6TkmqaREZTUJIGi17ZTJg9GvRGIJgUJWgnIzhhKSVpBBSlvZHs_QHknTd3:1wOWHz:F07czANkS3aUmQ4cDpJKndj3wRPbFA4IrLI7E9AOvs4", "expire_date": "2026-05-31T07:51:55.678Z"}}, {"model": "core.user", "fields": {"password": "pbkdf2_sha256$1000000$bvvDqGfcQIjUsTd6tHdzqb$kqqGQwqI20dqRXoWoORiQcy8ut/Lz2yxQH7GD7gd9gU=", "last_login": "2026-06-29T08:28:23.064Z", "is_superuser": true, "username": "fifi", "first_name": "", "last_name": "", "email": "raeefateme84@gmail.com", "is_staff": true, "is_active": true, "date_joined": "2026-04-25T08:39:48.626Z", "referral_code": null, "is_verified": false, "groups": [], "user_permissions": []}}, {"model": "core.user", "fields": {"password": "pbkdf2_sha256$720000$p7vtMoShy6zMOR3GPMNRg0$8C0kRUeQ2GrSuz4OJqC05vS8lp7lBO4k5zBPm1ADxxA=", "last_login": "2026-04-25T09:02:25.051Z", "is_superuser": false, "username": "sara_ra", "first_name": "", "last_name": "", "email": "sara@gmail.com", "is_staff": false, "is_active": true, "date_joined": "2026-04-25T09:02:24.212Z", "referral_code": null, "is_verified": false, "groups": [], "user_permissions": []}}, {"model": "core.user", "fields": {"password": "pbkdf2_sha256$720000$I99LkIbHXuzL5vJma8JmhI$B84ZonLvaJt0u7VLZp8TxPLguT3csh9gZWnsy2V2ZME=", "last_login": "2026-04-25T09:16:53.335Z", "is_superuser": false, "username": "sara", "first_name": "", "last_name": "", "email": "sara@gmail.com", "is_staff": false, "is_active": true, "date_joined": "2026-04-25T09:16:52.470Z", "referral_code": null, "is_verified": false, "groups": [], "user_permissions": []}}, {"model": "core.user", "fields": {"password": "", "last_login": "2026-05-10T14:06:24.870Z", "is_superuser": false, "username": "fateme_ra", "first_name": "", "last_name": "", "email": "test@example.com", "is_staff": false, "is_active": true, "date_joined": "2026-05-10T14:06:24.446Z", "referral_code": null, "is_verified": false, "groups": [], "user_permissions": []}}, {"model": "core.user", "fields": {"password": "", "last_login": "2026-05-10T14:52:10.924Z", "is_superuser": false, "username": "fateme_84", "first_name": "", "last_name": "", "email": "raeefateme84@gmail.com", "is_staff": false, "is_active": true, "date_joined": "2026-05-10T14:52:10.638Z", "referral_code": null, "is_verified": false, "groups": [], "user_permissions": []}}, {"model": "core.user", "fields": {"password": "pbkdf2_sha256$720000$AzbPm0lNjxe0buMfpEiBYk$lOQDZzUCplrCAD1VSRWMszoOzOw9m+Aekm0dZ3B0zSg=", "last_login": "2026-05-10T15:23:07.737Z", "is_superuser": false, "username": "samin", "first_name": "", "last_name": "", "email": "samin123@gmail.com", "is_staff": false, "is_active": true, "date_joined": "2026-05-10T15:23:06.688Z", "referral_code": null, "is_verified": false, "groups": [], "user_permissions": []}}, {"model": "core.user", "fields": {"password": "pbkdf2_sha256$1000000$gVXEqCrkIUf37sUzMkiU8f$u78z3z/zbW8dkhsJ82rIdCqVvmfMdQEUgYvITrHoA7I=", "last_login": "2026-06-30T17:10:57.249Z", "is_superuser": false, "username": "sara_se", "first_name": "", "last_name": "", "email": "sara35@gmail.com", "is_staff": false, "is_active": true, "date_joined": "2026-05-17T07:16:32.557Z", "referral_code": null, "is_verified": false, "groups": [], "user_permissions": []}}, {"model": "core.user", "fields": {"password": "pbkdf2_sha256$1000000$qdWoZIm3lwdzcyLgPJDYIg$VU7raoWO9EdUz+390LlQ2dBouffpGAQIwN3PCLcM1+k=", "last_login": "2026-06-30T17:16:54.481Z", "is_superuser": false, "username": "ali_amini", "first_name": "", "last_name": "", "email": "aliamini78@gmail.com", "is_staff": false, "is_active": true, "date_joined": "2026-06-01T08:38:56.790Z", "referral_code": null, "is_verified": false, "groups": [], "user_permissions": []}}, {"model": "core.user", "fields": {"password": "pbkdf2_sha256$1000000$3UzwkZno4GnplSVYPkYLwq$AvAsWw8Ny442m927PF7MF59abDNRK9GaOjvvAM+y+0c=", "last_login": "2026-06-27T18:06:35.762Z", "is_superuser": false, "username": "tara_ch", "first_name": "", "last_name": "", "email": "rfatme35@gmail.com", "is_staff": false, "is_active": true, "date_joined": "2026-06-25T18:37:29.816Z", "referral_code": null, "is_verified": true, "groups": [], "user_permissions": []}}, {"model": "core.athlete", "pk": 2, "fields": {"user": ["sara_se"], "gender": "F", "height": 165, "weight": 55, "age": 25, "goal": "fitness", "referred_by": null}}, {"model": "core.athlete", "pk": 4, "fields": {"user": ["tara_ch"], "gender": "F", "height": 180, "weight": 100, "age": 23, "goal": "weight_loss", "referred_by": null}}, {"model": "core.coach", "pk": 1, "fields": {"user": ["ali_amini"], "gender": "M", "specialization": 
+[
+{
+  "model": "core.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$bvvDqGfcQIjUsTd6tHdzqb$kqqGQwqI20dqRXoWoORiQcy8ut/Lz2yxQH7GD7gd9gU=",
+    "last_login": "2026-07-01T08:33:33.363Z",
+    "is_superuser": true,
+    "username": "fifi",
+    "first_name": "",
+    "last_name": "",
+    "email": "raeefateme84@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-04-25T08:39:48.626Z",
+    "referral_code": null,
+    "is_verified": false,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "core.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$gVXEqCrkIUf37sUzMkiU8f$u78z3z/zbW8dkhsJ82rIdCqVvmfMdQEUgYvITrHoA7I=",
+    "last_login": "2026-06-30T17:44:33Z",
+    "is_superuser": true,
+    "username": "sara_se",
+    "first_name": "",
+    "last_name": "",
+    "email": "sara35@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-05-17T07:16:32Z",
+    "referral_code": null,
+    "is_verified": false,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "core.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$qdWoZIm3lwdzcyLgPJDYIg$VU7raoWO9EdUz+390LlQ2dBouffpGAQIwN3PCLcM1+k=",
+    "last_login": "2026-06-30T18:15:09.466Z",
+    "is_superuser": true,
+    "username": "ali_amini",
+    "first_name": "",
+    "last_name": "",
+    "email": "aliamini78@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-06-01T08:38:56Z",
+    "referral_code": null,
+    "is_verified": false,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "core.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$3UzwkZno4GnplSVYPkYLwq$AvAsWw8Ny442m927PF7MF59abDNRK9GaOjvvAM+y+0c=",
+    "last_login": "2026-06-30T18:14:52.468Z",
+    "is_superuser": true,
+    "username": "tara_ch",
+    "first_name": "",
+    "last_name": "",
+    "email": "rfatme35@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-06-25T18:37:29Z",
+    "referral_code": null,
+    "is_verified": true,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "core.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$4PRhAXlRBtT7mehyf6CLgP$geqHow3FB5ZFUKTExpOg9rdzKKawNpV/hqu6+UQbSgo=",
+    "last_login": "2026-06-30T18:14:30.900Z",
+    "is_superuser": false,
+    "username": "pouya_asadi",
+    "first_name": "",
+    "last_name": "",
+    "email": "pooyaseyedi@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-06-30T18:10:19.016Z",
+    "referral_code": null,
+    "is_verified": true,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "core.athlete",
+  "pk": 2,
+  "fields": {
+    "user": [
+      "sara_se"
+    ],
+    "gender": "F",
+    "height": 165,
+    "weight": 55,
+    "age": 25,
+    "goal": "fitness",
+    "referred_by": null
+  }
+},
+{
+  "model": "core.athlete",
+  "pk": 4,
+  "fields": {
+    "user": [
+      "tara_ch"
+    ],
+    "gender": "F",
+    "height": 180,
+    "weight": 100,
+    "age": 23,
+    "goal": "weight_loss",
+    "referred_by": null
+  }
+},
+{
+  "model": "core.coach",
+  "pk": 1,
+  "fields": {
+    "user": [
+      "ali_amini"
+    ],
+    "gender": "M",
+    "specialization": "بدنسازی و فیتنس",
+    "education": "دکترای تخصصی تغذیه",
+    "experience_years": 3,
+    "bio": "",
+    "rating": "4.00",
+    "total_reviews": 1,
+    "is_active": true,
+    "referral_code": "88FBF873"
+  }
+},
+{
+  "model": "core.coach",
+  "pk": 5,
+  "fields": {
+    "user": [
+      "pouya_asadi"
+    ],
+    "gender": "M",
+    "specialization": "هایپر تروفی عضللانی",
+    "education": "دکتری فیزیولوژی",
+    "experience_years": 5,
+    "bio": "تجربه مربی گری در تیم های لیگ برتر بدنسازی و آماده سازی ورزشکاران حرفه ای",
+    "rating": "0.00",
+    "total_reviews": 0,
+    "is_active": true,
+    "referral_code": "8E390DBF"
+  }
+},
+{
+  "model": "core.trainingprogram",
+  "pk": 1,
+  "fields": {
+    "coach": 1,
+    "athlete": 2,
+    "title": "برنامه حجم",
+    "description": "پرس سینه = ۳ * ۱۰",
+    "duration_days": 10,
+    "created_at": "2026-06-11T13:30:04.807Z",
+    "is_active": true
+  }
+},
+{
+  "model": "core.dietplan",
+  "pk": 2,
+  "fields": {
+    "coach": 1,
+    "athlete": 2,
+    "title": "حجم",
+    "description": "صبحانه : اوتمیل جو + میوه ( موز یا توت فرنگی ) + کره بادام زمینی \r\nناهار : فیله مرغ گریل شده + سالاد ( کاهو و گوجه و خیار ) \r\nشام : عدسی + تخم مرغ آب پز",
+    "created_at": "2026-06-25T12:39:00.299Z",
+    "is_active": true
+  }
+},
+{
+  "model": "core.message",
+  "pk": 1,
+  "fields": {
+    "sender": [
+      "sara_se"
+    ],
+    "receiver": [
+      "ali_amini"
+    ],
+    "text": "سلام وقت بخیر \r\n",
+    "created_at": "2026-06-25T08:14:37.699Z"
+  }
+},
+{
+  "model": "core.message",
+  "pk": 2,
+  "fields": {
+    "sender": [
+      "ali_amini"
+    ],
+    "receiver": [
+      "sara_se"
+    ],
+    "text": "سلام ممنونم در خدمتم \r\n",
+    "created_at": "2026-06-25T08:40:11.846Z"
+  }
+},
+{
+  "model": "core.message",
+  "pk": 3,
+  "fields": {
+    "sender": [
+      "sara_se"
+    ],
+    "receiver": [
+      "ali_amini"
+    ],
+    "text": "سلام\r\n",
+    "created_at": "2026-06-25T11:41:29.625Z"
+  }
+},
+{
+  "model": "core.message",
+  "pk": 4,
+  "fields": {
+    "sender": [
+      "ali_amini"
+    ],
+    "receiver": [
+      "sara_se"
+    ],
+    "text": "در خدمتم \r\n",
+    "created_at": "2026-06-25T12:52:43.923Z"
+  }
+},
+{
+  "model": "core.message",
+  "pk": 5,
+  "fields": {
+    "sender": [
+      "sara_se"
+    ],
+    "receiver": [
+      "ali_amini"
+    ],
+    "text": "برنامه جدید رو میفرستید ",
+    "created_at": "2026-06-25T15:02:54.464Z"
+  }
+},
+{
+  "model": "core.message",
+  "pk": 6,
+  "fields": {
+    "sender": [
+      "ali_amini"
+    ],
+    "receiver": [
+      "sara_se"
+    ],
+    "text": "نه\r\n",
+    "created_at": "2026-06-27T18:08:45.965Z"
+  }
+},
+{
+  "model": "core.message",
+  "pk": 7,
+  "fields": {
+    "sender": [
+      "sara_se"
+    ],
+    "receiver": [
+      "ali_amini"
+    ],
+    "text": "به درک\r\n",
+    "created_at": "2026-06-27T18:12:21.598Z"
+  }
+},
+{
+  "model": "core.review",
+  "pk": 1,
+  "fields": {
+    "athlete": 2,
+    "rating": 4,
+    "comment": "بسیار با حوصله و خوب هستن",
+    "created_at": "2026-06-01T17:54:21.927Z",
+    "coach": 1
+  }
+},
+{
+  "model": "core.notification",
+  "pk": 1,
+  "fields": {
+    "user": [
+      "sara_se"
+    ],
+    "message": "مربی شما یک برنامه غذایی جدید ثبت کرد.",
+    "is_read": true,
+    "created_at": "2026-06-25T12:39:00.377Z"
+  }
+},
+{
+  "model": "core.notification",
+  "pk": 2,
+  "fields": {
+    "user": [
+      "sara_se"
+    ],
+    "message": "ali_amini برای شما پیام جدید ارسال کرد.",
+    "is_read": true,
+    "created_at": "2026-06-25T12:52:44.029Z"
+  }
+},
+{
+  "model": "core.notification",
+  "pk": 3,
+  "fields": {
+    "user": [
+      "sara_se"
+    ],
+    "message": "برنامه تمرینی شما بروزرسانی شد.",
+    "is_read": true,
+    "created_at": "2026-06-25T14:54:30.366Z"
+  }
+},
+{
+  "model": "core.notification",
+  "pk": 4,
+  "fields": {
+    "user": [
+      "ali_amini"
+    ],
+    "message": "sara_se برای شما پیام جدید ارسال کرد.",
+    "is_read": true,
+    "created_at": "2026-06-25T15:02:54.563Z"
+  }
+},
+{
+  "model": "core.notification",
+  "pk": 5,
+  "fields": {
+    "user": [
+      "sara_se"
+    ],
+    "message": "ali_amini برای شما پیام جدید ارسال کرد.",
+    "is_read": true,
+    "created_at": "2026-06-27T18:08:46.040Z"
+  }
+},
+{
+  "model": "core.notification",
+  "pk": 6,
+  "fields": {
+    "user": [
+      "sara_se"
+    ],
+    "message": "برنامه تمرینی شما بروزرسانی شد.",
+    "is_read": true,
+    "created_at": "2026-06-27T18:09:28.348Z"
+  }
+},
+{
+  "model": "core.notification",
+  "pk": 7,
+  "fields": {
+    "user": [
+      "sara_se"
+    ],
+    "message": "برنامه تمرینی شما بروزرسانی شد.",
+    "is_read": true,
+    "created_at": "2026-06-27T18:09:44.154Z"
+  }
+},
+{
+  "model": "core.notification",
+  "pk": 8,
+  "fields": {
+    "user": [
+      "ali_amini"
+    ],
+    "message": "sara_se برای شما پیام جدید ارسال کرد.",
+    "is_read": true,
+    "created_at": "2026-06-27T18:12:21.703Z"
+  }
+},
+{
+  "model": "core.notification",
+  "pk": 9,
+  "fields": {
+    "user": [
+      "sara_se"
+    ],
+    "message": "تیکت شما با موفقیت ثبت شد.",
+    "is_read": true,
+    "created_at": "2026-06-28T12:25:42.799Z"
+  }
+},
+{
+  "model": "core.notification",
+  "pk": 10,
+  "fields": {
+    "user": [
+      "sara_se"
+    ],
+    "message": "پشتیبانی به تیکت شما پاسخ داد.",
+    "is_read": true,
+    "created_at": "2026-06-28T12:26:45.177Z"
+  }
+},
+{
+  "model": "core.reservation",
+  "pk": 3,
+  "fields": {
+    "status": "active",
+    "athlete": 2,
+    "coach": 1,
+    "price": 50000,
+    "created_at": "2026-06-25T07:51:44.967Z",
+    "expires_at": "2026-06-26T07:51:44.967Z",
+    "is_paid": true
+  }
+},
+{
+  "model": "core.reservation",
+  "pk": 4,
+  "fields": {
+    "status": "active",
+    "athlete": 4,
+    "coach": 1,
+    "price": 50000,
+    "created_at": "2026-06-27T17:59:01.274Z",
+    "expires_at": "2026-06-28T17:59:01.273Z",
+    "is_paid": true
+  }
+},
+{
+  "model": "core.ticket",
+  "pk": 1,
+  "fields": {
+    "user": [
+      "sara_se"
+    ],
+    "title": "مربی",
+    "message": "سلام وقت بخیر صفحه مربیان برای من بالا نمیاد در صورتی که رزرو کرده بودم",
+    "answer": "سلام در صورتی که ۲۴ ساعت گذشته باشه و پرداخت نکرده باشید رزرتون به طور خودکار حذف میشه ",
+    "status": "answered",
+    "created_at": "2026-06-28T12:25:42.689Z",
+    "updated_at": "2026-06-28T12:26:45.097Z"
+  }
+},
+{
+  "model": "core.post",
+  "pk": 2,
+  "fields": {
+    "title": "هر آنچه باید درباره آسیب‌های ورزشی بدانید",
+    "category": "article",
+    "summary": "آسیب‌های ورزشی، به دلایل مختلفی از جمله گرم‌نکردن بدن قبل از ورزش، استفاده از تجهیزات نامناسب، انجام حرکات ورزشی به‌صورت نادرست و یا فشار بیش از حد به بدن رخ می‌دهند. این آسیب‌ها می‌توانند از کشیدگی‌های ساده تا شکستگی‌های پیچیده متفاوت بوده و دامن‌گیر ورزشکاران حرفه‌ای و آماتور شوند و به عضلات، تاندون‌ها، رباط‌ها، استخوان‌ها و مفاصل آنها آسیب برسانند. اما نگران نباشید!",
+    "content": "اگر شما هم به‌تازگی دچار آسیب ورزشی شده‌اید یا می‌خواهید از بروز این آسیب‌ها پیشگیری کنید، این مقاله برای شما نوشته شده است. در این مطلب از پزشک ارتوپد، به بررسی انواع مختلف آسیب‌های ورزشی، دلایل بروز آن‌ها، روش‌های تشخیص و درمان و مهم‌تر از همه، راهکارهای پیشگیری از این آسیب‌ها خواهیم پرداخت.\r\nانواع آسیب های ورزشی :  کشیدگی عضلات،  پیچ خوردگی پا، ترک برداشتن استخوان،  در رفتگی، رگ به رگ شدن، آسیب های زانو و....\r\n\r\nعلائم آسیب‌های ورزشی\r\nآسیب‌های ورزشی طیف گسترده‌ای از علائم را می‌توانند داشته باشند که بسته به نوع و شدت آسیب، متفاوت هستند. برخی از علائم رایج که پزشک فوق تخصص دست و پا آنها را مورد بررسی قرار می‌دهد عبارت‌اند از:\r\n\r\n۱)درد ناگهانی و شدید\r\n۲)تغییر شکل استخوان یا مفصل مانند ورم، برآمدگی و توده‌ها\r\n۳)ضعف شدید اندام آسیب‌دیده\r\n۴)تورم در محل آسیب‌دیدگی به دلیل تجمع مایع در بافت‌ها\r\n۵)کبودی به دلیل پارگی رگ‌های خونی کوچک و نشت خون به بافت‌های اطراف\r\n۶)قرمزی در محل آسیب‌دیدگی به دلیل افزایش جریان خون در ناحیه آسیب‌دیده\r\n۷)احساس گرما در محل آسیب‌دیدگی\r\n۸)کاهش قدرت، دامنه حرکتی یا توانایی انجام فعالیت‌های روزمره\r\n۹)احساس ناپایداری در مفصل آسیب‌دیده مثل ناتوانی در تحمل وزن بر روی لگن، ساق پا یا پا\r\n۱۰)قفل‌شدن مفصل\r\nمشکل در حرکت‌دادن یک عضو از بدن (مثلاً، نمی‌توانید آن را جابه‌جا کنید یا وقتی می‌خواهید حرکت کنید قفل می‌شود)\r\nاین‌ها تنها برخی از علائم رایج آسیب‌های ورزشی هستند و ممکن است علائم دیگری نیز بسته به نوع آسیب وجود داشته باشد که در بخش انواع آسیب‌های ورزشی سعی کرده‌ایم علائم مختص آن آسیب را تاحدامکان ذکر کنیم. اگر پس از انجام فعالیت ورزشی دچار هرگونه درد یا ناراحتی شدید، بهتر است به دکتر ارتوپد یا فیزیوتراپ مراجعه کنید تا تشخیص دقیق و درمان مناسب را دریافت کنید.",
+    "image": "posts/test_1.jpg",
+    "author": [
+      "fifi"
+    ],
+    "is_published": true,
+    "created_at": "2026-07-01T08:43:01.071Z",
+    "updated_at": "2026-07-01T08:43:01.071Z"
+  }
+}
+]
